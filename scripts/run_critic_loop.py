@@ -177,14 +177,6 @@ def resolve_critic_executable(raw_value: str) -> str:
     explicit = str(raw_value or "").strip()
     if explicit:
         return explicit
-    preferred_candidates = (
-        Path("/Users/kevin/Development/artcritic-core/.venv/bin/artcritic-core"),
-        Path("/Users/kevin/Development/artcritic-core/.venv/bin/arnheim-critic-core"),
-        Path("/Users/kevin/Development/arnheim-critic-core/.venv/bin/arnheim-critic-core"),
-    )
-    for bundled in preferred_candidates:
-        if bundled.exists():
-            return str(bundled)
     for binary_name in ("artcritic-core", "arnheim-critic-core"):
         on_path = shutil.which(binary_name)
         if on_path:
