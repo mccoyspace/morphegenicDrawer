@@ -1,3 +1,5 @@
+> **Fork of [jasonwebb/morphogenesis-resources](https://github.com/jasonwebb/morphogenesis-resources)** — this repo extends the original reference collection with a generative painting engine, generator-critic architecture, and live composition tooling.
+
 [Digital morphogenesis](https://en.wikipedia.org/wiki/Digital_morphogenesis) is the exploration of how shapes, forms, and patterns emerge in nature through the use of computational modeling and generative systems based on biological, chemical, and physical processes. It draws upon research from practically every area of the natural sciences and has applications in architecture, digital fabrication, art, engineering, biomedicine, and more.
 
 ## Working baseline in this studio fork
