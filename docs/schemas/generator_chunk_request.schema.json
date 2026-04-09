@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphogenesis-resources.local/schemas/generator_chunk_request.schema.json",
+  "title": "Generator Chunk Request",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "request_type",
+    "run_id",
+    "chunk_turns"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "generator-chunk-request/v1"
+    },
+    "request_type": {
+      "type": "string",
+      "const": "generator_chunk_request"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "parent_run_id": {
+      "type": ["string", "null"]
+    },
+    "resume_from": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "session_path": { "type": ["string", "null"] },
+            "state_path": { "type": ["string", "null"] },
+            "turn": { "type": ["integer", "null"], "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "freeze_strata": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      ]
+    },
+    "chunk_turns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generator_request": {
+      "type": "object"
+    },
+    "guidance": {
+      "$ref": "generator_guidance.schema.json"
+    },
+    "critic_context": {
+      "type": "object"
+    },
+    "emit_preview": {
+      "type": "boolean"
+    },
+    "emit_metrics_bundle": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphogenesis-resources.local/schemas/generator_chunk_result.schema.json",
+  "title": "Generator Chunk Result",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "result_type",
+    "ok",
+    "run_id",
+    "chunk_index",
+    "turn_range",
+    "summary"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "generator-chunk-result/v1"
+    },
+    "result_type": {
+      "type": "string",
+      "const": "generator_chunk_result"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "metrics_bundle_path": {
+      "type": ["string", "null"]
+    },
+    "chunk_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turn_range": {
+      "type": "object",
+      "required": ["turn_start", "turn_end"],
+      "properties": {
+        "turn_start": { "type": "integer", "minimum": 0 },
+        "turn_end": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": ["stroke_count_delta", "coverage_ratio"],
+      "properties": {
+        "stroke_count_delta": { "type": "integer", "minimum": 0 },
+        "coverage_ratio": { "type": "number", "minimum": 0.0 },
+        "module_stats": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "preview_path": { "type": ["string", "null"] },
+        "session_path": { "type": ["string", "null"] },
+        "metrics_bundle_path": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "next_state_ref": {
+      "type": "object"
+    },
+    "guidance_applied": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "continuation": {
+      "type": "object",
+      "properties": {
+        "resume_from": { "type": ["string", "null"] },
+        "frozen_strata": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

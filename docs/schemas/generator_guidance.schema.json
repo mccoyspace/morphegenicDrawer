@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphogenesis-resources.local/schemas/generator_guidance.schema.json",
+  "title": "Generator Guidance",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "guidance_type",
+    "guidance_id",
+    "mode"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "generator-guidance/v1"
+    },
+    "guidance_type": {
+      "type": "string",
+      "const": "generator_guidance"
+    },
+    "guidance_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "system": { "type": "string" },
+        "run_id": { "type": ["string", "null"] },
+        "critic_set": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["advisory", "assistive"]
+    },
+    "intent": {
+      "type": ["string", "null"]
+    },
+    "stage_id": {
+      "type": ["string", "null"]
+    },
+    "expires_after_turns": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "module_weight_overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "regional_directives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "region_id": { "type": "string" },
+          "x_mm": { "type": "number" },
+          "y_mm": { "type": "number" },
+          "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "bias": {
+            "type": "string",
+            "enum": ["increase_density", "decrease_density", "stabilize", "energize", "open_space", "anchor"]
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "required": ["region_id", "bias", "strength"],
+        "additionalProperties": true
+      }
+    },
+    "parameter_shifts": {
+      "type": "object",
+      "properties": {
+        "order_chaos_bias_shift": { "type": "number" },
+        "proposals_per_agent_shift": { "type": "integer" },
+        "commits_per_turn_shift": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "phase_biases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "control_targets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "guidance_actions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "notes": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": true
+}

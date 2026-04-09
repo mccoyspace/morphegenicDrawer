@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphogenesis-resources.local/schemas/generator_run_result.schema.json",
+  "title": "Generator Run Result",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "result_type",
+    "ok",
+    "run_id",
+    "history_version",
+    "artifacts",
+    "summary"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "generator-run-result/v1"
+    },
+    "result_type": {
+      "type": "string",
+      "const": "generator_run_result"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "parent_run_id": {
+      "type": ["string", "null"]
+    },
+    "branch_id": {
+      "type": ["string", "null"]
+    },
+    "history_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["full-run", "chunk-run"]
+    },
+    "seed": {
+      "type": ["integer", "null"]
+    },
+    "style_pack": {
+      "type": ["string", "null"]
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["session_dir", "metadata_path"],
+      "properties": {
+        "session_dir": { "type": "string" },
+        "metadata_path": { "type": "string" },
+        "gcode_path": { "type": ["string", "null"] },
+        "preview_path": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "summary": {
+      "type": "object",
+      "required": ["stroke_count", "coverage_ratio"],
+      "properties": {
+        "stroke_count": { "type": "integer", "minimum": 0 },
+        "coverage_ratio": { "type": "number", "minimum": 0.0 },
+        "turn_count_completed": { "type": ["integer", "null"], "minimum": 0 },
+        "module_stats": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "metrics_bundle_path": {
+      "type": ["string", "null"]
+    },
+    "critic_context_path": {
+      "type": ["string", "null"]
+    },
+    "guidance_applied": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "turn_range": {
+      "type": "object",
+      "required": ["turn_start", "turn_end"],
+      "properties": {
+        "turn_start": { "type": "integer", "minimum": 0 },
+        "turn_end": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

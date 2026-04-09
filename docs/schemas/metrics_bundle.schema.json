@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphogenesis-resources.local/schemas/metrics_bundle.schema.json",
+  "title": "Generator Metrics Bundle",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "bundle_type",
+    "input_mode",
+    "source",
+    "summary",
+    "metrics_by_module"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "generator-metrics-bundle/v1"
+    },
+    "bundle_type": {
+      "type": "string",
+      "const": "generator_metrics_bundle"
+    },
+    "input_mode": {
+      "type": "string",
+      "const": "metrics"
+    },
+    "source": {
+      "type": "object",
+      "required": ["generator", "surface", "run_id", "execution_mode", "chunk_index", "style_pack"],
+      "properties": {
+        "generator": { "type": "string" },
+        "surface": { "type": "string" },
+        "run_id": { "type": "string" },
+        "parent_run_id": { "type": ["string", "null"] },
+        "branch_id": { "type": ["string", "null"] },
+        "execution_mode": { "type": "string", "enum": ["full-run", "chunk-run"] },
+        "chunk_index": { "type": "integer", "minimum": 0 },
+        "style_pack": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "summary": {
+      "type": "object",
+      "required": ["stroke_count", "coverage_ratio", "turn_count_completed"],
+      "properties": {
+        "stroke_count": { "type": "integer", "minimum": 0 },
+        "coverage_ratio": { "type": "number", "minimum": 0.0 },
+        "turn_count_completed": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "module_support": {
+      "type": "object",
+      "properties": {
+        "supported_module_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pending_module_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "module_stats": {
+      "type": "object"
+    },
+    "metrics_by_module": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
